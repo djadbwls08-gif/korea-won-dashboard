@@ -31,6 +31,7 @@ The pipeline was run three times against the live ECOS API. Evidence files are i
 | 1 | 2026-12-01 02:18:23 | 02:28:42 | **success**, 7/7 series | First full download |
 | 2 | 2026-12-01 02:29:07 | 02:33:25 | **failed**, 6/7 | The connection reset on the daily FX series. Data were kept, the run was logged as failed, and "last successful refresh" did not advance. This shows failure handling. |
 | 3 | 2026-12-01 02:33:40 | 02:44:15 | **success**, 7/7 series, 7/7 checks passed | After adding retries on connection resets |
+| 4 | 2026-12-01 03:28:43 | 03:37:37 | **success**, 7/7 series, 7/7 checks passed | **On GitHub Actions** (trigger `workflow_dispatch`); the bot committed "Data refresh 2026-12-01 03:37 UTC". Run log: https://github.com/djadbwls08-gif/korea-won-dashboard/actions/runs/46568783669 |
 
 - `logs/refresh_log.csv`: machine-written log, one row per run (time, status, series count, latest observation per series, trigger).
 - `logs/console_2026-12-01.txt`: full console output of all three runs.
