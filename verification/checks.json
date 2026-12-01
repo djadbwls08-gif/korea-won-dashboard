@@ -1,0 +1,23 @@
+[
+ {"series_id":"usdkrw_d","label":"KRW per USD, 15:30 close","period":"20261127","source_value":1337.9,"tol":0.001,
+  "where":"ECOS 731Y003, item 0000003","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/731Y003/D/20261116/20261130/0000003"},
+ {"series_id":"usdkrw_m","label":"KRW per USD, monthly average","period":"202610","source_value":1337.66,"tol":0.001,
+  "where":"ECOS 731Y004, items 0000001 / 0000100","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/731Y004/M/202606/202610/0000001/0000100"},
+ {"series_id":"cpi_kr","label":"CPI, Korea (index)","period":"202610","source_value":120.73,"tol":0.001,
+  "where":"ECOS 902Y008, item KR","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y008/M/202601/202610/KR"},
+ {"series_id":"cpi_us","label":"CPI, United States (index)","period":"202610","source_value":154.78,"tol":0.001,
+  "where":"ECOS 902Y008, item US","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y008/M/202601/202610/US"},
+ {"series_id":"rate_kr","label":"BOK base rate (%)","period":"202610","source_value":3.0,"tol":0.001,
+  "where":"ECOS 902Y006, item KR","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y006/M/202601/202610/KR"},
+ {"series_id":"rate_us","label":"U.S. policy rate (%)","period":"202610","source_value":3.875,"tol":0.001,
+  "where":"ECOS 902Y006, item US","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y006/M/202601/202610/US"},
+ {"series_id":"ca","label":"Current account (million USD)","period":"202609","source_value":61457.5,"tol":0.01,
+  "where":"ECOS 301Y013, item 000000","checked_on":"2026-11-30",
+  "url":"https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/301Y013/M/202601/202609/000000"}
+]

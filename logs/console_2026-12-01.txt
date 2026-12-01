@@ -1,0 +1,39 @@
+=== Run 1 (2026-12-01 02:18 UTC) ===
+  ok  usdkrw_d          4168 obs  latest 20261130 = 1324.8
+  ok  usdkrw_m           335 obs  latest 202611 = 1340.6
+  ok  cpi_kr             334 obs  latest 202610 = 120.73
+  ok  cpi_us             333 obs  latest 202610 = 154.78
+  ok  rate_kr            330 obs  latest 202610 = 3.0
+  ok  rate_us            334 obs  latest 202610 = 3.875
+  ok  ca                 333 obs  latest 202609 = 61457.5
+refresh SUCCESS at 2026-12-01 02:28:42 UTC (7/7 series)
+[exited with code 0]
+
+=== Run 2 (02:29 UTC) - connection reset on one series; data kept, logged as failed ===
+  ERR usdkrw_d: [Errno 104] Connection reset by peer
+  ok  usdkrw_m           335 obs  latest 202611 = 1340.6
+  ok  cpi_kr             334 obs  latest 202610 = 120.73
+  ok  cpi_us             333 obs  latest 202610 = 154.78
+  ok  rate_kr            330 obs  latest 202610 = 3.0
+  ok  rate_us            334 obs  latest 202610 = 3.875
+  ok  ca                 333 obs  latest 202609 = 61457.5
+refresh FAILED at 2026-12-01 02:33:25 UTC (6/7 series)
+
+=== Run 3 (02:33 UTC) - after adding retry on connection resets ===
+  ok  usdkrw_d          4168 obs  latest 20261130 = 1324.8
+  ok  usdkrw_m           335 obs  latest 202611 = 1340.6
+  ok  cpi_kr             334 obs  latest 202610 = 120.73
+  ok  cpi_us             333 obs  latest 202610 = 154.78
+  ok  rate_kr            330 obs  latest 202610 = 3.0
+  ok  rate_us            334 obs  latest 202610 = 3.875
+  ok  ca                 333 obs  latest 202609 = 61457.5
+refresh SUCCESS at 2026-12-01 02:44:15 UTC (7/7 series)
+  PASS  usdkrw_d         20261127  source=1337.9  pipeline=1337.9
+  PASS  usdkrw_m         202610    source=1337.66  pipeline=1337.66
+  PASS  cpi_kr           202610    source=120.73  pipeline=120.73
+  PASS  cpi_us           202610    source=154.78  pipeline=154.78
+  PASS  rate_kr          202610    source=3.0  pipeline=3.0
+  PASS  rate_us          202610    source=3.875  pipeline=3.875
+  PASS  ca               202609    source=61457.5  pipeline=61457.5
+verification: 7/7 passed
+wrote /home/claude/korea-dashboard/docs/index.html (209 KB)

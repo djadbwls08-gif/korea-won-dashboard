@@ -1,0 +1,84 @@
+{
+ "run_utc": "2026-12-01T02:44:15Z",
+ "passed": 7,
+ "failed": 0,
+ "checks": [
+  {
+   "series": "KRW per USD, 15:30 close",
+   "series_id": "usdkrw_d",
+   "period": "20261127",
+   "source_value": 1337.9,
+   "dashboard_value": 1337.9,
+   "match": true,
+   "where": "ECOS 731Y003, item 0000003",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/731Y003/D/20261116/20261130/0000003",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "KRW per USD, monthly average",
+   "series_id": "usdkrw_m",
+   "period": "202610",
+   "source_value": 1337.66,
+   "dashboard_value": 1337.66,
+   "match": true,
+   "where": "ECOS 731Y004, items 0000001 / 0000100",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/731Y004/M/202606/202610/0000001/0000100",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "CPI, Korea (index)",
+   "series_id": "cpi_kr",
+   "period": "202610",
+   "source_value": 120.73,
+   "dashboard_value": 120.73,
+   "match": true,
+   "where": "ECOS 902Y008, item KR",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y008/M/202601/202610/KR",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "CPI, United States (index)",
+   "series_id": "cpi_us",
+   "period": "202610",
+   "source_value": 154.78,
+   "dashboard_value": 154.78,
+   "match": true,
+   "where": "ECOS 902Y008, item US",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y008/M/202601/202610/US",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "BOK base rate (%)",
+   "series_id": "rate_kr",
+   "period": "202610",
+   "source_value": 3.0,
+   "dashboard_value": 3.0,
+   "match": true,
+   "where": "ECOS 902Y006, item KR",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y006/M/202601/202610/KR",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "U.S. policy rate (%)",
+   "series_id": "rate_us",
+   "period": "202610",
+   "source_value": 3.875,
+   "dashboard_value": 3.875,
+   "match": true,
+   "where": "ECOS 902Y006, item US",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/902Y006/M/202601/202610/US",
+   "checked_by_hand": "2026-11-30"
+  },
+  {
+   "series": "Current account (million USD)",
+   "series_id": "ca",
+   "period": "202609",
+   "source_value": 61457.5,
+   "dashboard_value": 61457.5,
+   "match": true,
+   "where": "ECOS 301Y013, item 000000",
+   "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/301Y013/M/202601/202609/000000",
+   "checked_by_hand": "2026-11-30"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+name: Refresh Korea won dashboard
+
+on:
+  schedule:
+    # Every day at 09:17 UTC = 18:17 KST, after the Seoul FX close (15:30 KST)
+    # and after BOK/Statistics Korea morning releases (08:00 KST).
+    - cron: "17 9 * * *"
+  workflow_dispatch: {}        # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write              # commit refreshed data back to the repo
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch data from Bank of Korea ECOS
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+        run: python scripts/fetch_ecos.py
+
+      - name: Verify spot checks against source values
+        run: python scripts/verify.py
+
+      - name: Build dashboard
+        if: always()
+        run: python scripts/build_dashboard.py
+
+      - name: Commit refreshed data, log and page
+        if: always()
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add data docs logs
+          git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to commit"
+          git push

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the Won Undervalued?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE: a newspaper graphics desk's currency monitor - plain, exact, sourced.
+   IDEA: the course's country-dashboard slides (Colombia example): titled panels, units line, source left, latest value right.
+   PICTURE: four key figures, then five panels grouped as exchange rates / drivers / external balance.
+   COLOUR and TYPE: white ground, ink #0b0b10, mist band, one blue series hue; Space Grotesk + Inter.
+   LAYOUT: finding + refresh stamp, scorecard band, 2-column chart grid, notes and verification at the foot. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1110);--ink:light-dark(#0b0b10,#eef1ef);--ink2:light-dark(#5b5f66,#a3a9a6);
+  --rule:light-dark(#e3e6e4,#2a2f2d);--mist:light-dark(#eafaf2,#122019);--card:light-dark(#ffffff,#141917);
+  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--neg:light-dark(#ec4647,#eb6263);
+  --grid:light-dark(#eef0ef,#222826);--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--accent:#00a862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;margin-bottom:14px}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--ink2);max-width:68ch;margin:12px 0 0}
+.finding{font-size:clamp(19px,2.2vw,23px);max-width:60ch;margin:18px 0 0;font-weight:500}
+.stamps{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:var(--ink2)}
+.stamps b{color:var(--ink);font-weight:600}
+.stamps .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.mist{background:var(--mist)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 14px 12px}
+.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font:600 clamp(24px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;margin:6px 0 2px;white-space:nowrap}
+.tile .d{font-size:13px;color:var(--ink2);line-height:1.35}
+.sig{display:inline-flex;gap:5px;align-items:center;font-size:13px;margin-top:8px;font-weight:500}
+.sig i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px 18px 12px;background:var(--card)}
+.card .u{font-size:14px;color:var(--ink2);margin:4px 0 6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:2px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:3px}
+.fig{position:relative;height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .1s}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12.5px;color:var(--ink2);margin-top:6px}.foot b{color:var(--s1);font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.sec{font-size:15px;color:var(--ink2);margin:30px 0 12px;font-weight:600;letter-spacing:.01em}.sec:first-child{margin-top:0}
+.grid>.card:only-child{grid-column:1/-1}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 22px;font-size:15px;color:var(--ink2)}.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+dl.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;font-size:13px;color:var(--ink2);margin:12px 0 4px;border-top:1px solid var(--rule);padding-top:10px}
+dl.meta dt{color:var(--ink);font-weight:500}dl.meta dd{margin:0}
+details{font-size:13px;margin-top:6px}summary{cursor:pointer;color:var(--ink2);padding:6px 0;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}.notes{columns:2 340px;column-gap:40px;font-size:15px;color:var(--ink2)}.notes p{margin:0 0 12px;break-inside:avoid}
+.notes b{color:var(--ink)}.ok{color:var(--good);font-weight:600}.bad{color:var(--crit);font-weight:600}
+footer{font-size:13px;color:var(--ink2);border-top:1px solid var(--rule)}
+a{color:var(--s1)}
+@media(max-width:600px){table{font-size:13px}.fig{height:220px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stamps{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Is the Korean won undervalued?</h1>
+  <p class="finding" id="finding">Loading the latest Bank of Korea data…</p>
+  <p class="lede">The won weakened sharply against the dollar in 2025. This dashboard asks whether that left the won cheap relative to its own history, and whether interest rates, inflation and the external balance explain the move. Data are pulled automatically from the Bank of Korea's ECOS database.</p>
+  <div class="stamps">
+    <span class="live">Last successful refresh: <b id="refreshed">–</b></span>
+    <span>Newest observation in any series: <b id="newest">–</b></span>
+    <span>Schedule: <b>every day at 09:17 UTC (18:17 KST), via GitHub Actions</b></span>
+  </div>
+</div></header>
+
+<section class="band mist"><div class="wrap">
+  <h2>Key figures</h2>
+  <div class="tiles" id="tiles"></div>
+  <p style="font-size:13px;color:var(--ink2);margin:12px 0 0" id="rule"></p>
+</div></section>
+
+<main class="band"><div class="wrap" id="charts"></div></main>
+
+<section class="band mist"><div class="wrap">
+  <h2>Why these five series</h2>
+  <div class="why">
+    <p><b>1 · Nominal KRW/USD</b>The price the question is about. Daily, so the dashboard picks up market moves the day they happen.</p>
+    <p><b>2 · Real exchange rate vs. USD</b>The core valuation yardstick. It adjusts the nominal rate for Korean and U.S. inflation and compares the result with its long-run average. Above 100 means the won buys less than usual: undervalued by this measure.</p>
+    <p><b>3 · Policy-rate gap (BOK − Fed)</b>Tests the interest-rate explanation. When dollar assets pay more, capital flows out of won assets and the won weakens.</p>
+    <p><b>4 · Inflation, Korea vs. U.S.</b>The second ingredient of the real rate. If Korean prices rise more slowly than U.S. prices, the won gains competitiveness even at a constant nominal rate.</p>
+    <p><b>5 · Current account balance</b>The fundamental check. A won that is cheap while Korea runs large surpluses looks undervalued. A cheap won during deficits may just be fairly priced.</p>
+  </div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+  <h2>Data notes</h2>
+  <div class="notes">
+    <p><b>Source.</b> Every series is retrieved from the Bank of Korea's Economic Statistics System (ECOS) Open API, <a href="https://ecos.bok.or.kr">ecos.bok.or.kr</a>. ECOS is the BOK's official database. For series that other agencies compile (Statistics Korea, the U.S. Bureau of Labor Statistics, the Federal Reserve), ECOS republishes the official figures, and each chart names the original compiler.</p>
+    <p><b>Exchange-rate convention.</b> The won–dollar rate is quoted as <b>KRW per 1 USD</b> (the price of one dollar in won). A higher number means a <b>weaker won</b>. This is the closing rate of the Seoul interbank market at 15:30 KST.</p>
+    <p><b>Transformations.</b> Real exchange rate = S × CPI<sub>US</sub> / CPI<sub>KR</sub>, where S is the monthly-average KRW per USD, <b>rebased so that its 2000–present mean = 100</b>. Inflation = 100 × (CPI<sub>t</sub> / CPI<sub>t−12</sub> − 1). Rate gap = BOK base rate − U.S. policy rate, in percentage points. Current account converted from million to billion USD. The nominal rate is not transformed.</p>
+    <p><b>Sample period.</b> Monthly series from January 2000 and daily FX from January 2010. Starting in 2000 avoids the 1997–98 crisis overshoot, when the won briefly lost half its value. The window still includes the 2008 crisis, the 2020 COVID shock, the 2022 Fed tightening and the 2025 sell-off, so the "historical mean" reflects more than one cycle. The verdict depends on this base period; see the memo for limitations.</p>
+    <p><b>Refresh time vs observation date.</b> "Last successful refresh" is when the scheduled job last pulled all series without error. "Latest observation" is the most recent period the agency has published. These differ: monthly CPI and policy rates arrive within weeks, and the current account about six weeks after month-end.</p>
+    <p><b>Revisions.</b> Balance-of-payments data are revised. Each refresh re-downloads the full history, so revisions flow through automatically.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Refresh and verification</h2>
+  <h3 style="margin:6px 0 8px">Latest observation by series</h3>
+  <div class="scroll"><table id="obs"></table></div>
+  <h3 style="margin:26px 0 8px">Spot checks against the original source</h3>
+  <div class="scroll"><table id="ver"></table></div>
+  <h3 style="margin:26px 0 8px">Refresh log (most recent runs)</h3>
+  <div class="scroll"><table id="log"></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Built from public Bank of Korea ECOS data. The real-exchange-rate verdict is a mechanical yardstick, not a forecast.</div></footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+const VERIFY = /*__VERIFY__*/null;
+const LOG = /*__LOG__*/null;
+</script>
+<script>
+{
+const D = DATA, $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v, d = 1) => v == null || isNaN(v) ? "–" : v.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const byId = id => D.charts.find(c => c.id === id);
+const last = (s, k = 0) => s.y[s.y.length - 1 - k];
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+
+function utcKst(iso) {
+  if (!iso) return "–";
+  const d = new Date(iso);
+  const p = n => String(n).padStart(2, "0");
+  const k = new Date(d.getTime() + 9 * 3600e3);
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth()+1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC (${p(k.getUTCHours())}:${p(k.getUTCMinutes())} KST)`;
+}
+
+/* ---------- key figures + headline finding (recomputed every refresh) ---------- */
+function tiles() {
+  const fx = byId("fx"), rer = byId("rer"), gap = byId("gap"), ca = byId("ca"), infl = byId("infl");
+  const T = [];
+  if (fx) { const s = fx.series[0], v = last(s), y = s.y[Math.max(0, s.y.length - 251)];
+    T.push({k: "KRW per USD", v: fmt(v, 1), d: `${s.latest} · ${v >= y ? "+" : ""}${fmt(100 * (v / y - 1), 1)}% vs a year earlier`}); }
+  if (rer) { const s = rer.series[0], v = last(s);
+    T.push({k: "Real exchange rate (mean = 100)", v: fmt(v, 1), d: `${s.latest} · ${v >= 100 ? "won " + fmt(v - 100, 1) + "% weaker" : "won " + fmt(100 - v, 1) + "% stronger"} than average`}); }
+  if (gap) { const s = gap.series[0], v = last(s);
+    T.push({k: "Policy-rate gap, BOK − Fed", v: (v > 0 ? "+" : "") + fmt(v, 2) + " pp", d: `${s.latest} · ${v < 0 ? "dollar pays more" : "won pays more"}`}); }
+  if (ca) { const s = ca.series[0], v12 = s.y.slice(-12).reduce((a, b) => a + b, 0);
+    T.push({k: "Current account, last 12 months", v: "$" + fmt(v12, 0) + "bn", d: `12 months to ${s.latest} · ${v12 >= 0 ? "surplus" : "deficit"}`}); }
+  $("#tiles").innerHTML = T.map(t => `<div class="tile"><div class="k">${esc(t.k)}</div><div class="v">${esc(t.v)}</div><div class="d">${esc(t.d)}</div></div>`).join("");
+  $("#rule").textContent = "Real exchange rate = KRW per USD × U.S. CPI ÷ Korean CPI, rebased so its average since 2000 equals 100. Above 100 means the won is cheaper than its historical norm in real terms. All figures are recomputed on every refresh.";
+  if (rer) {
+    const v = last(rer.series[0]), dev = v - 100;
+    const verdict = dev > 5 ? `By this yardstick the won is <b>undervalued</b>: in real terms it is ${fmt(dev, 1)}% weaker than its average since 2000.`
+      : dev < -5 ? `By this yardstick the won is <b>overvalued</b>: in real terms it is ${fmt(-dev, 1)}% stronger than its average since 2000.`
+      : `By this yardstick the won is <b>close to fair value</b>: within 5% of its real average since 2000 (${dev >= 0 ? "+" : ""}${fmt(dev, 1)}%).`;
+    const caTxt = ca ? ` The current account shows a ${ca.series[0].y.slice(-12).reduce((a, b) => a + b, 0) >= 0 ? "surplus" : "deficit"} over the past year.` : "";
+    $("#finding").innerHTML = verdict + caTxt;
+  }
+}
+
+/* ---------- charts (inline SVG, drawn at real pixel size) ---------- */
+const COLORS = ["--s1", "--s2"];
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(10));
+  return t;
+}
+function draw(fig, c) {
+  const svg = fig.querySelector("svg"), tip = fig.querySelector(".tip");
+  const W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
+  const m = {l: 44, r: 12, t: 10, b: 26}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xs = c.series[0].x.map(d => +new Date(d));
+  const all = c.series.flatMap(s => s.y).concat(c.ref != null ? [c.ref] : []);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (c.id === "ca" || c.id === "gap") { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const x0 = Math.min(...c.series.map(s => +new Date(s.x[0]))), x1 = Math.max(...c.series.map(s => +new Date(s.x[s.x.length - 1])));
+  const X = t => m.l + (t - x0) / (x1 - x0) * iw, Y = v => m.t + (hi - v) / (hi - lo) * ih;
+  let g = "";
+  for (const t of niceTicks(lo, hi, narrow ? 4 : 5))
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="var(--ink2)">${fmt(t, Math.abs(t) < 10 && t % 1 ? 1 : 0)}</text>`;
+  const y0 = new Date(x0).getUTCFullYear(), y1 = new Date(x1).getUTCFullYear(), every = narrow ? (y1 - y0 > 6 ? 3 : 2) : (y1 - y0 > 8 ? 2 : 1);
+  for (let y = y0 + 1; y <= y1; y++) if ((y - y0) % every === 0 || y === y1) {
+    const px = X(Date.UTC(y, 0, 1)); if (px > W - m.r - 10) continue;
+    g += `<line x1="${px}" x2="${px}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="var(--ink2)"/><text x="${px}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--ink2)">${y}</text>`;
+  }
+  if (lo < 0 && hi > 0) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink2)" stroke-width="1"/>`;
+  if (c.ref) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(c.ref)}" y2="${Y(c.ref)}" stroke="var(--ink)" stroke-dasharray="4 4" stroke-width="1"/><text x="${W - m.r}" y="${Y(c.ref) + 15}" text-anchor="end" font-size="12" fill="var(--ink2)">Historical mean = ${c.ref}</text>`;
+  if (c.id === "ca") {
+    const s = c.series[0], bw = Math.max(1, iw / s.x.length - 1);
+    s.x.forEach((d, i) => { const v = s.y[i], px = X(+new Date(d)), y = Math.min(Y(v), Y(0)), h = Math.abs(Y(v) - Y(0));
+      g += `<rect x="${px - bw / 2}" y="${y}" width="${bw}" height="${Math.max(h, .5)}" fill="var(${v >= 0 ? "--s1" : "--neg"})"/>`; });
+  } else {
+    c.series.forEach((s, k) => {
+      const step = s.name.startsWith("BOK base");
+      let p = "";
+      s.x.forEach((d, i) => { const px = X(+new Date(d)).toFixed(1), py = Y(s.y[i]).toFixed(1);
+        p += i === 0 ? `M${px},${py}` : step ? `H${px}V${py}` : `L${px},${py}`; });
+      g += `<path d="${p}" fill="none" stroke="var(${COLORS[k]})" stroke-width="2" stroke-linejoin="round"/>`;
+    });
+  }
+  // end-point marker + direct label of latest value
+  c.series.forEach((s, k) => {
+    const i = s.x.length - 1, px = X(+new Date(s.x[i])), py = Y(s.y[i]);
+    g += `<circle cx="${px}" cy="${py}" r="4" fill="var(${c.id === "ca" ? (s.y[i] >= 0 ? "--s1" : "--neg") : COLORS[k]})" stroke="var(--card)" stroke-width="2"/>`;
+  });
+  g += `<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink2)" stroke-width="1" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  const xh = svg.querySelector("#xh"), hit = svg.querySelector("#hit");
+  const ref = c.series[0];
+  const move = e => {
+    const r = svg.getBoundingClientRect(), mx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const t = x0 + (mx - m.l) / iw * (x1 - x0);
+    let bi = 0, bd = Infinity; ref.x.forEach((d, i) => { const dd = Math.abs(+new Date(d) - t); if (dd < bd) { bd = dd; bi = i; } });
+    const px = X(+new Date(ref.x[bi]));
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("opacity", 1);
+    const rows = c.series.map(s => { const j = s.x.indexOf(ref.x[bi]); return j < 0 ? "" : `${esc(s.name)}: <b>${fmt(s.y[j], c.id === "fx" ? 1 : 2)}</b>`; }).filter(Boolean);
+    tip.innerHTML = `${esc(ref.lab[bi])}<br>${rows.join("<br>")}`;
+    tip.style.left = Math.min(Math.max(px, 90), W - 90) + "px"; tip.style.top = (m.t + 8) + "px"; tip.style.opacity = 1;
+  };
+  hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, {passive: true});
+  hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; xh.setAttribute("opacity", 0); });
+}
+
+const GROUPS = [["Exchange rates", ["fx", "rer"]], ["Drivers", ["gap", "infl"]], ["External balance", ["ca"]]];
+function niceDate(lab) {
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(lab)) return `${+lab.slice(8)} ${M[+lab.slice(5, 7) - 1]} ${lab.slice(0, 4)}`;
+  if (/^\d{4}-\d{2}$/.test(lab)) return `${M[+lab.slice(5, 7) - 1]} ${lab.slice(0, 4)}`;
+  return lab;
+}
+function card(c) {
+  const dp = c.id === "fx" ? 1 : c.id === "gap" ? 2 : 1;
+  const leg = c.series.length > 1 ? `<div class="legend">${c.series.map((s, k) => `<span style="--c:var(${COLORS[k]})">${esc(s.name)}</span>`).join("")}</div>` : "";
+  const latest = c.series.map(s => `${esc(fmt(last(s), dp))}`).join(" / ");
+  const srcShort = "BOK ECOS • " + [...new Set(c.sources.map(s => s.code.split(" /")[0]))].join(", ");
+  const src = c.sources.map(s => `${esc(s.compiler)}; ECOS table ${esc(s.table)} (code ${esc(s.code)})`).join("<br>");
+  const s0 = c.series[0], n = Math.min(12, s0.y.length);
+  const rows = Array.from({length: n}, (_, k) => s0.y.length - 1 - k).map(i =>
+    `<tr><td>${esc(s0.lab[i])}</td>${c.series.map(s => { const j = s.x.indexOf(s0.x[i]); return `<td class="n">${j < 0 ? "–" : fmt(s.y[j], 2)}</td>`; }).join("")}</tr>`).join("");
+  return `<article class="card" id="c-${esc(c.id)}">
+    <h3>${esc(c.title)}</h3><div class="u">${esc(c.unit)}</div>${leg}
+    <div class="fig" data-id="${esc(c.id)}"><svg role="img" aria-label="${esc(c.title + ", " + c.unit)}"></svg><div class="tip"></div></div>
+    <div class="foot"><span>${esc(srcShort)} · ${esc(c.freq)}</span><b>${new Set(c.series.map(s => s.latest)).size > 1 ? c.series.map(s => `${esc(fmt(last(s), dp))} (${esc(niceDate(s.latest))})`).join(" / ") : `${latest} · ${esc(niceDate(c.latest))}`}</b></div>
+    <details><summary>Source, transformation and data table</summary>
+    <dl class="meta"><dt>Units</dt><dd>${esc(c.unit)}</dd><dt>Frequency</dt><dd>${esc(c.freq)}</dd>
+    <dt>Source</dt><dd>${src}</dd><dt>Latest obs.</dt><dd>${esc(c.latest)}</dd>
+    <dt>Transform</dt><dd>${esc(c.transform)}</dd></dl>
+    <div class="scroll"><table><thead><tr><th>Period</th>${c.series.map(s => `<th class="n">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></details>
+  </article>`;
+}
+function charts() {
+  $("#charts").innerHTML = GROUPS.map(([g, ids]) => {
+    const cs = ids.map(byId).filter(Boolean); if (!cs.length) return "";
+    return `<h2 class="sec">Korea · ${esc(g)}</h2><div class="grid">${cs.map(card).join("")}</div>`;
+  }).join("");
+  const figs = [...document.querySelectorAll(".fig")];
+  const redraw = () => figs.forEach(f => draw(f, byId(f.dataset.id)));
+  const ro = new ResizeObserver(redraw); figs.forEach(f => ro.observe(f));
+}
+
+function tables() {
+  $("#refreshed").textContent = utcKst(D.refreshed_utc);
+  const newest = D.charts.map(c => c.latest).sort().pop();
+  $("#newest").textContent = newest || "–";
+  $("#obs").innerHTML = `<thead><tr><th>Chart</th><th>Frequency</th><th>Latest observation</th><th class="n">Latest value</th></tr></thead><tbody>` +
+    D.charts.map(c => c.series.map(s => `<tr><td>${esc(c.series.length > 1 ? c.title.split(":")[0] + " — " + s.name : c.title)}</td><td>${esc(c.freq)}</td><td>${esc(s.latest)}</td><td class="n">${fmt(last(s), 2)}</td></tr>`).join("")).join("") +
+    `</tbody><caption style="caption-side:bottom;text-align:left;font-size:13px;color:var(--ink2);padding-top:8px">Data last refreshed ${esc(utcKst(D.refreshed_utc))}. Refresh time and observation dates are tracked separately.</caption>`;
+  if (VERIFY && VERIFY.checks) {
+    $("#ver").innerHTML = `<thead><tr><th>Series</th><th>Period</th><th class="n">Original source</th><th class="n">Dashboard</th><th>Result</th><th>Where checked</th></tr></thead><tbody>` +
+      VERIFY.checks.map(v => `<tr><td>${esc(v.series)}</td><td>${esc(v.period)}</td><td class="n">${esc(v.source_value)}</td><td class="n">${esc(v.dashboard_value ?? "–")}</td>
+        <td class="${v.match ? "ok" : "bad"}">${v.match ? "✓ match" : "✗ check"}</td><td>${esc(v.where)}</td></tr>`).join("") +
+      `</tbody><caption style="caption-side:bottom;text-align:left;font-size:13px;color:var(--ink2);padding-top:8px">Checked ${esc(utcKst(VERIFY.run_utc))}. Source values were read by hand from the ECOS source pages listed in VERIFICATION.md.</caption>`;
+  }
+  if (LOG && LOG.length) {
+    const h = LOG[0], rows = LOG.slice(1).slice(-10).reverse();
+    $("#log").innerHTML = `<thead><tr>${["Run started (UTC)", "Finished (UTC)", "Status", "Series OK", "Trigger"].map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="${r[2] === "success" ? "ok" : "bad"}">${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td>${esc(r[6])}</td></tr>`).join("") + `</tbody>`;
+  }
+}
+
+if (D && D.charts) { tiles(); charts(); tables(); }
+else $("#finding").textContent = "No data yet. Run scripts/fetch_ecos.py, then scripts/build_dashboard.py.";
+}
+</script>
+</body>
+</html>
