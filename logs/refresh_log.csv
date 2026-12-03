@@ -4,3 +4,4 @@ run_started_utc,run_finished_utc,status,series_ok,series_failed,latest_observati
 2026-12-01T02:33:40Z,2026-12-01T02:44:15Z,success,7,0,usdkrw_d=20261130; usdkrw_m=202611; cpi_kr=202610; cpi_us=202610; rate_kr=202610; rate_us=202610; ca=202609,manual-rerun
 2026-12-01T03:28:43Z,2026-12-01T03:37:37Z,success,7,0,usdkrw_d=20261130; usdkrw_m=202611; cpi_kr=202610; cpi_us=202610; rate_kr=202610; rate_us=202610; ca=202609,workflow_dispatch
 2026-12-02T06:56:04Z,2026-12-02T07:05:44Z,success,7,0,usdkrw_d=20261201; usdkrw_m=202611; cpi_kr=202610; cpi_us=202610; rate_kr=202610; rate_us=202610; ca=202609,schedule
+2026-12-03T11:37:10Z,2026-12-03T11:48:41Z,success,7,0,usdkrw_d=20261203; usdkrw_m=202611; cpi_kr=202610; cpi_us=202610; rate_kr=202610; rate_us=202610; ca=202609,schedule
