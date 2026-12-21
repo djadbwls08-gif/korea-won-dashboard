@@ -1,12 +1,12 @@
 {
-  "started_utc": "2026-12-20T15:15:05.104959+00:00",
-  "finished_utc": "2026-12-20T15:24:21.107843+00:00",
+  "started_utc": "2026-12-21T18:57:15.669487+00:00",
+  "finished_utc": "2026-12-21T19:06:10.640525+00:00",
   "status": "success",
   "errors": [],
   "latest_raw": {
     "usdkrw_d": {
-      "period": "20261218",
-      "value": 1338.1
+      "period": "20261221",
+      "value": 1332.4
     },
     "usdkrw_m": {
       "period": "202611",
@@ -21,8 +21,8 @@
       "value": 154.11
     },
     "rate_kr": {
-      "period": "202610",
-      "value": 3.0
+      "period": "202611",
+      "value": 3.25
     },
     "rate_us": {
       "period": "202611",
