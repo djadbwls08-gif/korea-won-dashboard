@@ -1,12 +1,12 @@
 {
-  "started_utc": "2026-12-21T18:57:15.669487+00:00",
-  "finished_utc": "2026-12-21T19:06:10.640525+00:00",
+  "started_utc": "2026-12-22T16:45:52.268450+00:00",
+  "finished_utc": "2026-12-22T16:54:22.839531+00:00",
   "status": "success",
   "errors": [],
   "latest_raw": {
     "usdkrw_d": {
-      "period": "20261221",
-      "value": 1332.4
+      "period": "20261222",
+      "value": 1339.3
     },
     "usdkrw_m": {
       "period": "202611",
